@@ -1,0 +1,395 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gender-toggle {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.gender-toggle input[type="radio"] {
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.gender-toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border: 2px solid #ff9933;
+  border-radius: 25px;
+  font-weight: 600;
+  color: #ff9933;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 120px;
+}
+
+.gender-toggle input[type="radio"]:checked + label {
+  background-color: #ff9933;
+  color: #fff;
+}
+
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+  filter: brightness(80%);
+}
+
+.main-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-image {
+  display: block;
+  width: 240px;
+  height: auto;
+  margin: -70px auto -45px;
+  object-fit: contain;
+}
+
+.bottom-left-image {
+  position: fixed;
+  bottom: 0;
+  left: 10px;
+  width: 180px;
+  height: auto;
+  z-index: 2;
+}
+
+.bottom-right-image {
+  position: fixed;
+  bottom: 0;
+  right: 10px;
+  width: 180px;
+  height: auto;
+  z-index: 2;
+}
+
+.form-card {
+  position: relative;
+  max-height: 100vh;
+  overflow-y: auto;
+
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 500px;
+  margin: 30px auto;
+}
+
+.form-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("images/AshokChakra.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 340px 340px;
+  opacity: 0.06;
+  z-index: 0;
+}
+
+.form-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.form-card h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.form-card label {
+  display: block;
+  margin-bottom: 15px;
+  position: relative;
+}
+.form-card input[type="text"],
+.form-card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #ff9933;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  background: transparent;
+}
+.select-wrap .arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 16px;
+  color: #555;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+.gender {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.file-button {
+  position: relative;
+  z-index: 1;
+  background-color: #ff9933;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 0;
+  display: inline-block;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  transition: background 0.3s;
+}
+
+.file-button:hover {
+  background-color: #cc7a29;
+}
+
+.file-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 2px solid #ff9933;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.file-wrap input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-text {
+  margin-left: auto;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.form-card input,
+.form-card select,
+.file-button,
+.gender label {
+  font-family: "Montserrat", sans-serif;
+}
+
+.gender-toggle label {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.form-card input::placeholder {
+  font-family: "Montserrat", sans-serif;
+}
+
+.form-card select option {
+  font-family: "Montserrat", sans-serif;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #ff9933;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-submit:hover {
+  background: #cc7a29;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: transparent;
+  padding-right: 30px;
+}
+
+.custom-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 16px;
+  color: #ff9933;
+}
+
+@media (max-width: 1025px) {
+
+  .form-card {
+    width: 300px;
+    max-width: none;
+  }
+
+  .form-card::before {
+    background-size: 320px auto;
+
+    background-position: center center;
+  }
+
+  .top-image {
+    width: 140px;
+    margin: -50px auto -30px;
+  }
+
+  .form-card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .form-card input[type="text"],
+  .form-card select,
+  .file-button,
+  .file-text {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .gender {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .gender-toggle {
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 15px;
+  }
+
+  .btn-submit {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .bottom-left-image,
+  .bottom-right-image {
+    width: 100px;
+    bottom: 0;
+  }
+
+  .bottom-left-image {
+    left: 5px;
+  }
+  .bottom-right-image {
+    right: 5px;
+  }
+}
+
+@media (min-width: 1026px) {
+  .form-card {
+    width: 420px;
+    padding: 20px 16px;
+  }
+
+  .form-card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .form-card input[type="text"],
+  .form-card select {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .file-button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .file-text {
+    font-size: 13px;
+  }
+
+  .btn-submit {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .gender-toggle label {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+  .top-image {
+    width: 180px;
+    margin: -50px auto -30px;
+  }
+
+  #cropped-preview {
+    margin: 16px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .background-video {
+    display: none;
+  }
+  body {
+    background-image: url('images/Artboard\ 1.png');
+    background-size: cover;
+    background-position: center;
+  }
+}

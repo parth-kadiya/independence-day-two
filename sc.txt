@@ -1,0 +1,210 @@
+// script.js
+
+document.addEventListener("DOMContentLoaded", () => {
+  // --- Element references ---
+  const fileInput        = document.getElementById("file-input");
+  const fileText         = document.querySelector(".file-text");
+  const cropModal        = document.getElementById("crop-modal");
+  const modalImage       = document.getElementById("modal-image-preview");
+  const continueBtn      = document.getElementById("continue-btn");
+  const closeBtn         = document.querySelector(".close-modal");
+  const croppedPreview   = document.getElementById("cropped-preview");
+  const downloadBtn      = document.getElementById("download-btn");
+
+  function showGenerating() {
+  downloadBtn.textContent = "Generating…";
+  downloadBtn.disabled    = true;           // optional, to prevent double-click
+  downloadBtn.style.opacity = 0.6;          // optional, to give “disabled” look
+}
+
+function showGenerate() {
+  downloadBtn.textContent = "Generate Video";
+  downloadBtn.disabled    = false;
+  downloadBtn.style.opacity = 1;
+}
+
+  const certCanvas       = document.getElementById("certificateCanvas");
+  const certCtx          = certCanvas.getContext("2d");
+  const certVideo        = document.getElementById("certificateVideo");
+
+  let cropper = null;
+  let highResPhotoDataURL = null;
+  let userNameText = "";
+
+  // --- 1) User chooses file → open Cropper.js modal ---
+  fileInput.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Show truncated file name
+    const name = file.name;
+    fileText.textContent = (name.length > 20)
+      ? name.slice(0,10) + "..." + name.slice(-7)
+      : name;
+
+    // Validate image type
+    if (!/^image\/(jpe?g|png)$/.test(file.type)) {
+      alert("Please select a JPG or PNG file.");
+      fileInput.value = "";
+      return;
+    }
+
+    // Read file into modalImage
+    const reader = new FileReader();
+    reader.onload = evt => {
+      modalImage.src = evt.target.result;
+      cropModal.style.display = "flex";
+
+      // Initialize Cropper.js
+      if (cropper) cropper.destroy();
+      cropper = new Cropper(modalImage, {
+        aspectRatio: 1,
+        viewMode: 1,
+        autoCropArea: 1,
+        zoomable: true,
+        background: false,
+        movable: true
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // --- 2) Close modal without cropping ---
+  closeBtn.addEventListener("click", () => {
+    cropModal.style.display = "none";
+    if (cropper) { cropper.destroy(); cropper = null; }
+    fileInput.value = "";
+    fileText.textContent = "No photo chosen";
+    const pctx = croppedPreview.getContext("2d");
+    pctx.clearRect(0,0, croppedPreview.width, croppedPreview.height);
+    croppedPreview.style.display = "none";
+  });
+
+  // --- 3) Save & Crop → show circular preview & store high-res data ---
+  continueBtn.addEventListener("click", () => {
+    if (!cropper) return;
+
+    // High-res cropped (600×600)
+    const highResCanvas = cropper.getCroppedCanvas({ width: 600, height: 600 });
+    highResPhotoDataURL = highResCanvas.toDataURL("image/png");
+
+    // Preview (150×150 circle)
+    const square = cropper.getCroppedCanvas({ width: 300, height: 300 });
+    const circle = document.createElement("canvas");
+    circle.width = circle.height = 300;
+    const ctx = circle.getContext("2d");
+    ctx.beginPath();
+    ctx.arc(150,150,150, 0, Math.PI*2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(square, 0, 0);
+
+    const pctx = croppedPreview.getContext("2d");
+    pctx.clearRect(0,0,150,150);
+    pctx.drawImage(circle, 0, 0, 150, 150);
+    croppedPreview.style.display = "block";
+
+    cropper.destroy();
+    cropper = null;
+    cropModal.style.display = "none";
+  });
+
+  // --- 4) Download Certificate button → kick off video build & download ---
+  downloadBtn.addEventListener("click", () => {
+    if (!highResPhotoDataURL) {
+      alert("Please crop your photo first.");
+      return;
+    }
+    const rawName = document.querySelector('input[name="name"]').value.trim();
+    if (!rawName) {
+      alert("Please enter your name.");
+      return;
+    }
+    userNameText = rawName.toUpperCase();
+    showGenerating();
+    buildAndRecordCertificateVideo();
+  });
+
+  // --- Core: build canvas frames & record via MediaRecorder ---
+  function buildAndRecordCertificateVideo() {
+    // Ensure video is ready, preload video in HTML with preload="auto"
+    if (certVideo.readyState < 2) {
+      certVideo.addEventListener("loadeddata", startRecording, { once: true });
+      certVideo.load();
+    } else {
+      startRecording();
+    }
+  }
+
+function startRecording() {
+  certVideo.currentTime = 0;
+  certVideo.play();
+
+  const overlayImg = new Image();
+  overlayImg.src = highResPhotoDataURL;
+  overlayImg.onload = () => {
+    // 1) Capture the canvas video stream
+    const canvasStream = certCanvas.captureStream(30); // 30 FPS
+
+    // 2) Capture the audio track(s) from the certificateVideo element
+    const videoAudioTracks = certVideo.captureStream().getAudioTracks();
+
+    // 3) Add each audio track into the canvas stream
+    videoAudioTracks.forEach(track => {
+      canvasStream.addTrack(track);
+    });
+
+    // 4) Now record the combined stream
+    const recorder = new MediaRecorder(canvasStream, {
+      mimeType: 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"',
+      videoBitsPerSecond: 5000000
+    });
+    const chunks = [];
+
+    recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      showGenerate();
+      const blob = new Blob(chunks, { type: 'video/mp4' });
+      const url  = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = "My_Certificate.mp4";
+      document.body.appendChild(a);
+      a.click();
+      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    };
+
+    recorder.start();
+
+    // Frame-by-frame drawing loop remains the same
+    (function drawFrame() {
+      if (certVideo.paused || certVideo.ended) {
+        recorder.stop();
+        return;
+      }
+
+      certCtx.clearRect(0, 0, certCanvas.width, certCanvas.height);
+      certCtx.drawImage(certVideo, 0, 0, certCanvas.width, certCanvas.height);
+
+      certCtx.save();
+      const p = { x: 620, y: 425, r: 300 };
+      certCtx.beginPath();
+      certCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      certCtx.closePath();
+      certCtx.clip();
+      certCtx.drawImage(overlayImg, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      certCtx.restore();
+
+      certCtx.font      = "bold 70px 'Montserrat', sans-serif";
+      certCtx.fillStyle = "#274245";
+      certCtx.textAlign = "center";
+      certCtx.fillText(userNameText, 620, 870);
+
+      requestAnimationFrame(drawFrame);
+    })();
+  };
+}
+
+});

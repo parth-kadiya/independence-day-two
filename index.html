@@ -1,0 +1,140 @@
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Doctor Details Form</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <link rel="stylesheet" href="Files/bootstrap.min.css" />
+
+      <link rel="stylesheet" href="Files/cropper.min.css" />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet"
+      />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      />
+
+      <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+      <video
+    class="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    playsinline
+  >
+    <source src="bgvid2.mp4" type="video/mp4" />
+    <!-- you can add WebM or Ogg fallbacks here if needed -->
+    Your browser does not support HTML5 video.
+  </video>
+      <div class="form-card">
+        <img src="images/15.png" class="top-image" alt="" />
+        <h2 class="text-center" style="color: #ff9933; font-weight: bold">
+          Enter your Details
+        </h2>
+        <form id="doctorForm">
+          <label>
+            <input type="text" name="name" placeholder="Enter your Name" required />
+            <div class="error-msg name-error text-danger small"></div>
+          </label>
+
+          <!-- <label class="select-wrap">
+            <select name="specialty" required>
+              <option value="" disabled selected>Doctor Specialty</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Dermatology</option>
+            </select>
+            <i class="fa-solid fa-angle-down custom-arrow"></i>
+            <div class="error-msg specialty-error text-danger small"></div>
+          </label> -->
+
+          <!-- <div class="gender-toggle">
+            <input type="radio" id="male" name="gender" value="male" required />
+            <label for="male">Male</label>
+
+            <input
+              type="radio"
+              id="female"
+              name="gender"
+              value="female"
+              required
+            />
+            <label for="female">Female</label>
+          </div> -->
+
+          <label class="file-wrap" required>
+            <span class="file-button">Choose Photo</span>
+            <span class="file-text">No photo chosen</span>
+            <input
+              type="file"
+              id="file-input"
+              accept=".jpg, .jpeg, .png"
+              required
+            />
+          </label>
+
+          <div class="error-msg photo-error text-danger small mt-1 mb-2"></div>
+
+          <canvas id="cropped-preview" width="150" height="150"> </canvas>
+
+ <div class="text-center">
+    <button type="button" id="download-btn" class="btn-submit">
+      Generate Video
+    </button>
+  </div>
+
+        </form>
+
+        <!-- certificate video template (hidden) -->
+<video
+   id="certificateVideo"
+   src="certificate_vid_mu.mp4"
+   muted                       
+   preload="auto"
+   playsinline
+   style="display:none;"
+ ></video>
+
+
+
+
+        <!-- index.html के <form> के बाद, लेकिन <script> से पहले रख दें -->
+<canvas id="certificateCanvas" width="1240" height="1748" style="display:none;"></canvas>
+
+      </div>
+
+      <div id="crop-modal" class="modal">
+        <div class="modal-content">
+          <button class="close-modal" aria-label="Close">
+            <i class="fa fa-times"></i>
+          </button>
+          <img id="modal-image-preview" alt="Crop Preview" />
+          <br />
+          <button id="continue-btn">Save & Crop</button>
+        </div>
+      </div>
+
+      <img
+        src="images/left.png"
+        alt="Left Bottom Decoration"
+        class="bottom-left-image"
+      />
+
+      <img
+        src="images/right.png"
+        alt="Right Bottom Decoration"
+        class="bottom-right-image"
+      />
+
+      <script src="Files/jquery-3.5.1.min.js.download"></script>
+      <script src="Files/cropper.min.js.download"></script>
+      <script src="script.js"></script>
+    </body>
+  </html>
